@@ -1,0 +1,395 @@
+version: 2
+
+models:
+  # ---------------- DIMENSI ----------------
+  - name: dim_employee
+    description: >
+      Dimensi karyawan. GRAIN: satu baris = satu karyawan (termasuk yang sudah
+      keluar, agar analisis historis tetap benar).
+      `is_high_risk` adalah HEURISTIK sementara, bukan hasil model ML —
+      akan digantikan tabel prediction_attrition dari BigQuery ML.
+      CATATAN ETIKA: gender & usia sengaja TIDAK disertakan.
+    columns:
+      - name: employee_key
+        tests: [unique, not_null]
+      - name: department_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+      - name: location_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_key
+      - name: is_active
+        tests: [not_null]
+
+  - name: dim_department
+    description: >
+      Dimensi departemen. GRAIN: satu baris = satu departemen.
+      `headcount` SEMI-ADDITIVE (boleh dijumlah antar departemen, TIDAK antar waktu).
+      `attrition` & `health` NON-ADDITIVE (rasio/skor — jangan dirata-ratakan
+      tanpa bobot).
+    columns:
+      - name: department_key
+        tests: [unique, not_null]
+      - name: department_name
+        tests: [unique, not_null]
+
+  - name: dim_location
+    description: "Dimensi lokasi. GRAIN: satu baris = satu negara."
+    columns:
+      - name: location_key
+        tests: [unique, not_null]
+      - name: country
+        tests: [unique, not_null]
+
+  - name: dim_date
+    description: >
+      Dimensi waktu. GRAIN: satu baris = satu kuartal.
+      Dibatasi 12 kuartal terakhir sampai tanggal snapshot (2025-01-01).
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+      - name: quarter
+        tests: [unique, not_null]
+
+  # ---------------- FAKTA ----------------
+  - name: fact_attrition
+    description: >
+      GRAIN: satu baris = satu departemen.
+      `exits` = pengunduran diri SUKARELA (voluntary) — ADDITIVE.
+      `attrition` NON-ADDITIVE: untuk angka perusahaan gunakan
+      SUM(exits) / jumlah karyawan AKTIF, bukan rata-rata kolom ini.
+    columns:
+      - name: department_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+
+  - name: fact_workforce_snapshot
+    description: >
+      GRAIN: satu baris = satu kuartal (periodic snapshot).
+      `headcount` SEMI-ADDITIVE — jangan dijumlahkan antar kuartal.
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: fact_recruitment_funnel
+    description: >
+      GRAIN: satu baris = satu tahap funnel.
+      `candidates` TIDAK BOLEH dijumlahkan antar tahap — kandidat yang sama
+      melewati beberapa tahap (akan terhitung berkali-kali).
+    columns:
+      - name: stage
+        tests: [unique, not_null]
+      - name: stage_order
+        tests: [unique, not_null]
+
+  - name: fact_learning
+    description: "GRAIN: satu baris = satu program pembelajaran. `completion` NON-ADDITIVE."
+    columns:
+      - name: program
+        tests: [unique, not_null]
+
+  - name: fact_compensation
+    description: >
+      GRAIN: satu baris = satu departemen. Dihitung dari catatan gaji TERBARU
+      tiap karyawan aktif. `compa_ratio` NON-ADDITIVE.
+    columns:
+      - name: department_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+
+  - name: fact_engagement
+    description: "GRAIN: satu baris = satu departemen. Dari survei tahun terakhir."
+    columns:
+      - name: department_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+
+  - name: fact_succession
+    description: >
+      GRAIN: satu baris = satu peran target dalam jalur karier.
+      `coverage` = 1 bila ada minimal satu kandidat siap, 0 bila tidak.
+    columns:
+      - name: role
+        tests: [not_null]
+
+  - name: dim_skill
+    description: >
+      Dimensi skill. GRAIN: satu baris = satu skill.
+      `criticality` (1-3) diturunkan dari strategic_importance dan dipakai
+      sebagai BOBOT saat menghitung skill gap.
+    columns:
+      - name: skill_key
+        tests: [unique, not_null]
+      - name: skill_name
+        tests: [unique, not_null]
+
+  - name: fact_skill_gap
+    description: >
+      GRAIN: satu baris = satu karyawan aktif per skill yang dituntut perannya.
+      DETERMINISTIK (bukan model ML): shortfall = max(required - proficiency, 0);
+      weighted_gap = shortfall x criticality.
+      `shortfall` dan `weighted_gap` ADDITIVE.
+    columns:
+      - name: employee_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: employee_key
+      - name: skill_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_skill')
+                field: skill_key
+
+  - name: fact_hire_quality
+    description: >
+      GRAIN: satu baris = satu perekrutan.
+      Menggabungkan FITUR PRA-HIRE (experience, skor wawancara, sumber rekrut)
+      dengan LABEL PASCA-HIRE (quality_of_hire_score).
+      Dipakai model Quality of Hire — fitur harus hanya yang diketahui
+      SAAT keputusan rekrut, agar tidak terjadi kebocoran data.
+    columns:
+      - name: hire_key
+        tests: [unique, not_null]
+      - name: quality_of_hire_score
+        tests: [not_null]
+
+  # ---------------- PERENCANAAN STRATEGIS ----------------
+  - name: fact_workforce_demand
+    description: >
+      GRAIN: satu baris = satu peran per tahun rencana.
+      `headcount_dibutuhkan` adalah POSISI TAMBAHAN yang direncanakan,
+      BUKAN total headcount peran tersebut. Membandingkannya langsung dengan
+      headcount aktif menghasilkan kesimpulan yang keliru.
+    columns:
+      - name: job_role_id
+        tests: [not_null]
+
+  - name: fact_hiring_plan
+    description: >
+      GRAIN: satu baris = satu tahun rencana.
+      Kebutuhan rekrutmen = posisi baru + perkiraan penggantian, dibandingkan
+      dengan kapasitas rekrutmen historis.
+    columns:
+      - name: tahun
+        tests: [unique, not_null]
+      - name: total_kebutuhan_rekrut
+        tests: [not_null]
+
+  - name: fact_role_hiring_need
+    description: "GRAIN: satu baris = satu peran per tahun."
+    columns:
+      - name: job_role_id
+        tests: [not_null]
+
+  - name: fact_future_skill_readiness
+    description: >
+      GRAIN: satu baris = satu skill.
+      Kesiapan terhadap tuntutan MASA DEPAN, berbeda dari fact_skill_gap yang
+      mengukur tuntutan sekarang. `rasio_kesiapan` NON-ADDITIVE.
+    columns:
+      - name: skill_key
+        tests: [unique, not_null]
+      - name: skill_name
+        tests: [not_null]
+
+  - name: fact_job_requisition
+    description: >
+      GRAIN: satu baris = satu lowongan.
+      Menggantikan metrik `open_vacancies` lama yang keliru menghitung
+      perekrutan SELESAI sebagai lowongan terbuka.
+    columns:
+      - name: requisition_id
+        tests: [unique, not_null]
+
+  - name: fact_internal_mobility
+    description: "GRAIN: satu baris = satu tahun. promosi & transfer ADDITIVE."
+    columns:
+      - name: tahun
+        tests: [unique, not_null]
+
+  - name: fact_talent_pool
+    description: >
+      GRAIN: satu baris = satu skill.
+      Ketersediaan kandidat eksternal vs kesenjangan internal, untuk arahan
+      "bangun atau beli". Ambang RELATIF terhadap sebaran, bukan angka tetap.
+    columns:
+      - name: skill_key
+        tests: [unique, not_null]
+
+  # ---------------- BIAYA & ANGGARAN ----------------
+  - name: dim_kurs
+    description: >
+      Kurs mata uang ke EUR. ASUMSI TETAP dari seed — data sumber tidak
+      memuat kurs. Untuk pemakaian nyata, ganti dengan sumber kurs harian.
+    columns:
+      - name: currency
+        tests: [unique, not_null]
+      - name: kurs_ke_eur
+        tests: [not_null]
+
+  - name: fact_payroll
+    description: >
+      GRAIN: satu baris = satu departemen.
+      Biaya kompensasi tahunan karyawan aktif, DIKONVERSI ke EUR.
+      Penjumlahan tanpa konversi (SGD/EUR/USD) menghasilkan angka tidak sah.
+      Seluruh kolom EUR bersifat ADDITIVE.
+    columns:
+      - name: department_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+
+  - name: fact_attrition_cost
+    description: >
+      GRAIN: satu baris = satu departemen.
+      SELURUH komponen berasal dari ASUMSI di seeds/asumsi_biaya.csv —
+      tidak satu pun terukur di data sumber.
+    columns:
+      - name: department_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+
+  - name: fact_budget_projection
+    description: >
+      GRAIN: satu baris = satu tahun rencana.
+      Memakai gaji rata-rata organisasi saat ini; TIDAK memperhitungkan
+      kenaikan gaji, inflasi, atau perbedaan gaji antar peran.
+    columns:
+      - name: tahun
+        tests: [unique, not_null]
+
+  # ---------------- DERET WAKTU ----------------
+  - name: fact_attrition_monthly
+    description: >
+      GRAIN: satu baris = satu bulan (tingkat ORGANISASI).
+      Bulanan hanya disediakan di tingkat organisasi — per departemen terlalu
+      tipis (49% sel kosong). `attrition_disetahunkan` dihitung dari rata-rata
+      bergerak 3 bulan untuk meredam derau. NON-ADDITIVE.
+    columns:
+      - name: bulan
+        tests: [unique, not_null]
+      - name: headcount_aktif
+        tests: [not_null]
+
+  - name: fact_attrition_quarterly
+    description: >
+      GRAIN: satu baris = satu departemen per kuartal.
+      `volume_terlalu_kecil` menandai sel dengan kurang dari 3 pengunduran
+      diri — terlalu tipis untuk ditafsirkan sendiri.
+    columns:
+      - name: department_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+
+  - name: fact_engagement_yearly
+    description: >
+      GRAIN: satu baris = satu departemen per tahun survei.
+      Memakai SELURUH riwayat survei, bukan hanya yang terakhir — tanpa ini
+      tren antar-tahun tidak terlihat.
+    columns:
+      - name: department_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+      - name: responden
+        tests: [not_null]
+
+  - name: fact_compensation_yearly
+    description: >
+      GRAIN: satu baris = satu departemen per tahun.
+      Memakai kurs periode aktif untuk SELURUH tahun, sehingga perubahan yang
+      terlihat berasal dari gaji, bukan pergerakan kurs.
+      Cakupan 2022 tipis (394 karyawan).
+    columns:
+      - name: department_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+
+  # ---------------- DETERMINISTIC CALCULATIONS ----------------
+  # These were once produced by ml/04_prediction_store.sql, which meant anyone
+  # running the project locally could not see them at all. They involve no
+  # trained model, so dbt is where they belong.
+  - name: fact_skill_gap_by_skill
+    description: >
+      GRAIN: satu baris = satu skill.
+      `total_gap` ADDITIVE; `rasio_kurang` NON-ADDITIVE.
+      `karyawan_kurang` menghitung HANYA yang benar-benar di bawah level
+      yang dituntut — bukan semua yang dituntut menguasainya.
+    columns:
+      - name: skill_key
+        tests: [unique, not_null]
+      - name: skill_name
+        tests: [not_null]
+      - name: total_gap
+        tests: [not_null]
+
+  - name: fact_org_risk
+    description: >
+      GRAIN: satu baris = satu departemen.
+      Aturan deterministik, BUKAN model terlatih. Versi terlatihnya dibatalkan
+      karena target leakage — labelnya diturunkan dari salah satu fiturnya.
+      `org_risk_score` NON-ADDITIVE, dinormalisasi min-max ke 0-1.
+    columns:
+      - name: department_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_department')
+                field: department_key
+      - name: org_risk_score
+        tests: [not_null]
