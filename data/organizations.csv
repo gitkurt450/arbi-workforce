@@ -1,0 +1,23 @@
+organization_id,company_name,business_unit,department,function,location,country,cost_center
+ORG001,Helix Technology & Industrial Services,Technology Solutions,Software Engineering,Technology,Singapore,Singapore,CC1000
+ORG002,Helix Technology & Industrial Services,Technology Solutions,Cloud & Infrastructure,Technology,Singapore,Singapore,CC1001
+ORG003,Helix Technology & Industrial Services,Technology Solutions,Product Management,Technology,Singapore,Singapore,CC1002
+ORG004,Helix Technology & Industrial Services,Technology Solutions,Quality Engineering,Technology,Berlin,Germany,CC1003
+ORG005,Helix Technology & Industrial Services,Digital & Data,Data & AI,Technology,Amsterdam,Netherlands,CC1004
+ORG006,Helix Technology & Industrial Services,Digital & Data,Data & AI,Technology,New York,United States,CC1005
+ORG007,Helix Technology & Industrial Services,Digital & Data,Analytics,Technology,Munich,Germany,CC1006
+ORG008,Helix Technology & Industrial Services,Digital & Data,Data Engineering,Technology,Amsterdam,Netherlands,CC1007
+ORG009,Helix Technology & Industrial Services,Digital & Data,Data Engineering,Technology,New York,United States,CC1008
+ORG010,Helix Technology & Industrial Services,Industrial Services,Field Operations,Operations,Amsterdam,Netherlands,CC1009
+ORG011,Helix Technology & Industrial Services,Industrial Services,Project Delivery,Operations,New York,United States,CC1010
+ORG012,Helix Technology & Industrial Services,Industrial Services,Project Delivery,Operations,Singapore,Singapore,CC1011
+ORG013,Helix Technology & Industrial Services,Industrial Services,Service Engineering,Operations,Berlin,Germany,CC1012
+ORG014,Helix Technology & Industrial Services,Industrial Services,Supply Chain,Operations,Austin,United States,CC1013
+ORG015,Helix Technology & Industrial Services,Corporate Functions,Human Resources,Corporate,Amsterdam,Netherlands,CC1014
+ORG016,Helix Technology & Industrial Services,Corporate Functions,Finance,Corporate,Austin,United States,CC1015
+ORG017,Helix Technology & Industrial Services,Corporate Functions,Sales,Corporate,Singapore,Singapore,CC1016
+ORG018,Helix Technology & Industrial Services,Corporate Functions,Marketing,Corporate,Amsterdam,Netherlands,CC1017
+ORG019,Helix Technology & Industrial Services,Corporate Functions,Legal,Corporate,Amsterdam,Netherlands,CC1018
+ORG020,Helix Technology & Industrial Services,Corporate Functions,Legal,Corporate,Singapore,Singapore,CC1019
+ORG021,Helix Technology & Industrial Services,Corporate Functions,IT Internal,Corporate,Singapore,Singapore,CC1020
+ORG022,Helix Technology & Industrial Services,Corporate Functions,IT Internal,Corporate,Austin,United States,CC1021

@@ -1,0 +1,28 @@
+skill_id,skill_name,category,strategic_importance
+SK001,Python,Technical,Critical
+SK002,SQL,Technical,High
+SK003,Cloud,Technical,Critical
+SK004,DevOps,Technical,High
+SK005,Software Architecture,Technical,High
+SK006,Cybersecurity,Technical,Critical
+SK007,Java,Technical,Medium
+SK008,Frontend Engineering,Technical,Medium
+SK009,Testing & QA,Technical,Medium
+SK010,Data Analytics,Data,Critical
+SK011,Data Engineering,Data,High
+SK012,Machine Learning,Data,Critical
+SK013,Statistics,Data,High
+SK014,Data Visualization,Data,Medium
+SK015,Leadership,Business,Critical
+SK016,Project Management,Business,High
+SK017,Stakeholder Management,Business,High
+SK018,Communication,Business,High
+SK019,Negotiation,Business,Medium
+SK020,Strategy,Business,High
+SK021,Financial Acumen,Business,Medium
+SK022,Change Management,Business,High
+SK023,Generative AI,Future,Critical
+SK024,Prompt Engineering,Future,High
+SK025,MLOps,Future,High
+SK026,Automation / RPA,Future,High
+SK027,AI Governance,Future,Critical

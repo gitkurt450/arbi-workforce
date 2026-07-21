@@ -1,0 +1,38 @@
+# profiles.yml — KONEKSI (rahasia). JANGAN commit ke Git.
+# Salin file ini menjadi profiles.yml lalu sesuaikan.
+
+helios_platform:
+  target: dev
+  outputs:
+
+    # ---- LATIHAN LOKAL: DuckDB (gratis, tanpa akun) ----
+    dev:
+      type: duckdb
+      path: helios.duckdb
+      threads: 4
+
+    # ---- PRODUKSI: BigQuery ----
+    # Hapus tanda # untuk mengaktifkan.
+    #
+    # Autentikasi paling mudah & aman untuk project pribadi:
+    #     gcloud auth application-default login
+    #     gcloud auth application-default set-quota-project <PROJECT_ID>
+    # Lalu pakai method: oauth (TANPA baris keyfile).
+    #
+    # prod:
+    #   type: bigquery
+    #   method: oauth
+    #   project: helios-workforce      # ganti dengan Project ID Anda
+    #   dataset: analytics_hr
+    #   location: EU                   # HARUS sama dengan region dataset
+    #   threads: 8
+    #
+    # Hanya untuk server/CI yang tidak bisa login interaktif:
+    # prod:
+    #   type: bigquery
+    #   method: service-account
+    #   project: helios-workforce
+    #   dataset: analytics_hr
+    #   location: EU
+    #   threads: 8
+    #   keyfile: /path/ke/service-account.json

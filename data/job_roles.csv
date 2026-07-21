@@ -1,0 +1,71 @@
+job_role_id,job_family,job_title,job_level,career_band,salary_grade
+JR001,Software Engineering,Junior Software Engineer,1,Entry,G1
+JR002,Software Engineering,Software Engineer,2,Professional,G2
+JR003,Software Engineering,Senior Software Engineer,3,Senior,G3
+JR004,Software Engineering,Lead Software Engineer,4,Lead,G4
+JR005,Software Engineering,"Manager, Software Engineering",5,Principal/Mgr,G5
+JR006,Software Engineering,"Senior Manager, Software Engineering",6,Sr Manager/Dir,G6
+JR007,Software Engineering,"VP, Software Engineering",7,VP,G7
+JR008,Cloud & Infrastructure,Junior Cloud Engineer,1,Entry,G1
+JR009,Cloud & Infrastructure,Cloud Engineer,2,Professional,G2
+JR010,Cloud & Infrastructure,Senior Cloud Engineer,3,Senior,G3
+JR011,Cloud & Infrastructure,Lead Cloud Engineer,4,Lead,G4
+JR012,Cloud & Infrastructure,"Manager, Cloud & Infrastructure",5,Principal/Mgr,G5
+JR013,Cloud & Infrastructure,"Senior Manager, Cloud & Infrastructure",6,Sr Manager/Dir,G6
+JR014,Cloud & Infrastructure,"VP, Cloud & Infrastructure",7,VP,G7
+JR015,Product Management,Product Manager,2,Professional,G2
+JR016,Product Management,Senior Product Manager,3,Senior,G3
+JR017,Product Management,Lead Product Manager,4,Lead,G4
+JR018,Product Management,Principal Product Manager,5,Principal/Mgr,G5
+JR019,Product Management,"Director, Product Manager",6,Sr Manager/Dir,G6
+JR020,Product Management,"VP, Product Manager",7,VP,G7
+JR021,Data & AI,Junior Data Scientist,1,Entry,G1
+JR022,Data & AI,Data Scientist,2,Professional,G2
+JR023,Data & AI,Senior Data Scientist,3,Senior,G3
+JR024,Data & AI,Lead Data Scientist,4,Lead,G4
+JR025,Data & AI,"Manager, Data & AI",5,Principal/Mgr,G5
+JR026,Data & AI,"Senior Manager, Data & AI",6,Sr Manager/Dir,G6
+JR027,Data & AI,"VP, Data & AI",7,VP,G7
+JR028,Project Management,Junior Project Manager,1,Entry,G1
+JR029,Project Management,Project Manager,2,Professional,G2
+JR030,Project Management,Senior Project Manager,3,Senior,G3
+JR031,Project Management,Lead Project Manager,4,Lead,G4
+JR032,Project Management,Principal Project Manager,5,Principal/Mgr,G5
+JR033,Project Management,"Director, Project Manager",6,Sr Manager/Dir,G6
+JR034,Project Management,"VP, Project Manager",7,VP,G7
+JR035,Field Operations,Junior Operations Specialist,1,Entry,G1
+JR036,Field Operations,Operations Specialist,2,Professional,G2
+JR037,Field Operations,Senior Operations Specialist,3,Senior,G3
+JR038,Field Operations,Lead Operations Specialist,4,Lead,G4
+JR039,Field Operations,Principal Operations Specialist,5,Principal/Mgr,G5
+JR040,Field Operations,"Director, Operations Specialist",6,Sr Manager/Dir,G6
+JR041,Sales,Sales Manager,2,Professional,G2
+JR042,Sales,Senior Sales Manager,3,Senior,G3
+JR043,Sales,Lead Sales Manager,4,Lead,G4
+JR044,Sales,Principal Sales Manager,5,Principal/Mgr,G5
+JR045,Sales,"Director, Sales Manager",6,Sr Manager/Dir,G6
+JR046,Sales,"VP, Sales Manager",7,VP,G7
+JR047,Marketing,Marketing Specialist,2,Professional,G2
+JR048,Marketing,Senior Marketing Specialist,3,Senior,G3
+JR049,Marketing,Lead Marketing Specialist,4,Lead,G4
+JR050,Marketing,Principal Marketing Specialist,5,Principal/Mgr,G5
+JR051,Marketing,"Director, Marketing Specialist",6,Sr Manager/Dir,G6
+JR052,Marketing,"VP, Marketing Specialist",7,VP,G7
+JR053,Human Resources,HR Business Partner,2,Professional,G2
+JR054,Human Resources,Senior HR Business Partner,3,Senior,G3
+JR055,Human Resources,Lead HR Business Partner,4,Lead,G4
+JR056,Human Resources,Principal HR Business Partner,5,Principal/Mgr,G5
+JR057,Human Resources,"Director, HR Business Partner",6,Sr Manager/Dir,G6
+JR058,Human Resources,"VP, HR Business Partner",7,VP,G7
+JR059,Finance,Finance Analyst,2,Professional,G2
+JR060,Finance,Senior Finance Analyst,3,Senior,G3
+JR061,Finance,Lead Finance Analyst,4,Lead,G4
+JR062,Finance,Principal Finance Analyst,5,Principal/Mgr,G5
+JR063,Finance,"Director, Finance Analyst",6,Sr Manager/Dir,G6
+JR064,Finance,"VP, Finance Analyst",7,VP,G7
+JR065,Legal,Legal Counsel,2,Professional,G2
+JR066,Legal,Senior Legal Counsel,3,Senior,G3
+JR067,Legal,Lead Legal Counsel,4,Lead,G4
+JR068,Legal,Principal Legal Counsel,5,Principal/Mgr,G5
+JR069,Legal,"Director, Legal Counsel",6,Sr Manager/Dir,G6
+JR070,Legal,"VP, Legal Counsel",7,VP,G7

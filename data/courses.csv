@@ -1,0 +1,44 @@
+course_id,course_name,skill_developed,duration_hours
+C001,Python Foundations,SK001,16
+C002,SQL Foundations,SK002,4
+C003,SQL Practitioner,SK002,12
+C004,Cloud Foundations,SK003,12
+C005,DevOps Foundations,SK004,16
+C006,Software Architecture Foundations,SK005,24
+C007,Cybersecurity Foundations,SK006,8
+C008,Cybersecurity Practitioner,SK006,4
+C009,Java Foundations,SK007,4
+C010,Java Practitioner,SK007,16
+C011,Frontend Engineering Foundations,SK008,4
+C012,Frontend Engineering Practitioner,SK008,4
+C013,Testing & QA Foundations,SK009,4
+C014,Data Analytics Foundations,SK010,8
+C015,Data Engineering Foundations,SK011,12
+C016,Data Engineering Practitioner,SK011,16
+C017,Machine Learning Foundations,SK012,24
+C018,Statistics Foundations,SK013,40
+C019,Data Visualization Foundations,SK014,8
+C020,Data Visualization Practitioner,SK014,8
+C021,Leadership Foundations,SK015,4
+C022,Leadership Practitioner,SK015,4
+C023,Project Management Foundations,SK016,16
+C024,Project Management Practitioner,SK016,12
+C025,Stakeholder Management Foundations,SK017,24
+C026,Communication Foundations,SK018,40
+C027,Negotiation Foundations,SK019,24
+C028,Negotiation Practitioner,SK019,8
+C029,Strategy Foundations,SK020,12
+C030,Strategy Practitioner,SK020,8
+C031,Financial Acumen Foundations,SK021,8
+C032,Financial Acumen Practitioner,SK021,8
+C033,Change Management Foundations,SK022,8
+C034,Change Management Practitioner,SK022,40
+C035,Generative AI Foundations,SK023,40
+C036,Generative AI Practitioner,SK023,16
+C037,Prompt Engineering Foundations,SK024,4
+C038,Prompt Engineering Practitioner,SK024,40
+C039,MLOps Foundations,SK025,16
+C040,MLOps Practitioner,SK025,40
+C041,Automation / RPA Foundations,SK026,16
+C042,Automation / RPA Practitioner,SK026,4
+C043,AI Governance Foundations,SK027,4

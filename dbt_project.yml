@@ -1,0 +1,18 @@
+name: 'helios_platform'
+version: '1.0.0'
+config-version: 2
+profile: 'helios_platform'
+
+model-paths: ["models"]
+seed-paths:  ["seeds"]
+macro-paths: ["macros"]
+test-paths:  ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  helios_platform:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
