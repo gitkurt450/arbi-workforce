@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_employees
+    description: >
+      Karyawan bersih. GRAIN: satu baris = satu karyawan.
+      Kolom gender & age SENGAJA TIDAK diambil (atribut terlindungi).
+    columns:
+      - name: employee_key
+        tests: [unique, not_null]
+      - name: organization_id
+        tests: [not_null]
+
+  - name: stg_compensation
+    description: "GRAIN: satu baris = satu karyawan (catatan gaji TERBARU)."
+    columns:
+      - name: employee_key
+        tests: [unique, not_null]
+
+  - name: stg_engagement
+    description: "GRAIN: satu baris = satu karyawan (survei tahun TERAKHIR)."
+    columns:
+      - name: employee_key
+        tests: [unique, not_null]
+
+  - name: stg_performance
+    description: "GRAIN: satu baris = satu karyawan (review tahun TERAKHIR)."
+    columns:
+      - name: employee_key
+        tests: [unique, not_null]
+
+  - name: stg_organizations
+    columns:
+      - name: organization_id
+        tests: [unique, not_null]

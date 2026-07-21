@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Tabel mentah hasil pemuatan 24 CSV Helios oleh scripts/load_raw.py.
+      Apa adanya — semua kolom bertipe teks, belum dibersihkan.
+      Di produksi, tabel ini dihasilkan oleh Fivetran/Airbyte atau `bq load`.
+    schema: "{{ target.schema }}"
+    tables:
+      - name: raw_employees
+      - name: raw_organizations
+      - name: raw_compensation
+      - name: raw_engagement_survey
+      - name: raw_performance_reviews
+      - name: raw_learning_history
+      - name: raw_courses
+      - name: raw_applications
+      - name: raw_interview_results
+      - name: raw_hires
+      - name: raw_job_roles
+      - name: raw_career_paths
+      - name: raw_latent_factors
+      - name: raw_organization_structure
+      - name: raw_workforce_demand_plan
+      - name: raw_future_skill_requirements
+      - name: raw_business_growth_plan
+      - name: raw_employment_history
+      - name: raw_candidate_skills
+      - name: raw_job_requisitions
+      - name: raw_skills
+      - name: raw_employee_skills
+      - name: raw_role_required_skills
+      - name: raw_candidates
+
+  # ------------------------------------------------------------------
+  # Tabel hasil BigQuery ML (dibuat di luar dbt, oleh ml/04_prediction_store.sql).
+  # Hanya dipakai bila dim_employee dijalankan dengan --vars pakai_prediksi_ml=true.
+  # ------------------------------------------------------------------
+  - name: ml
+    description: "Prediction store hasil BigQuery ML (Lapisan 2)"
+    schema: "{{ target.schema }}"
+    tables:
+      - name: prediction_attrition
