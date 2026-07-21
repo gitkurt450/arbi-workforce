@@ -57,17 +57,20 @@ headline = "Workforce Analytics Engineering | HR Data & Compensation | AI"
 photo       = "app/assets/profile.jpg"
 photo_small = "app/assets/profile_small.jpg"
 
+# The count deliberately stays out of this sentence. It was written when the
+# engineering log held ten entries; it now holds thirty-one, and a number in a
+# summary goes stale the moment the work continues.
 summary = """
 Built ARBI end to end — warehouse modelling, machine learning, semantic \
 governance, and an evidence-first AI layer where every answer can be traced \
-back to source. The engineering log documents ten real bugs found along the \
-way, and the guards that now prevent them.
+back to source. The engineering log records every real fault found along the \
+way, and the guard added for each.
 """
 
 [links]
 linkedin = "https://www.linkedin.com/in/ahmad-kurtubi"
-github   = "https://github.com/gitkurt450/helios"
+github   = "https://github.com/gitkurt450/arbi-workforce"
 
 # Internal links — rendered as buttons that navigate within the app.
 [internal_links]
-"Engineering log" = "https://github.com/gitkurt450/helios/blob/main/ENGINEERING-LOG.md"
+"Engineering log" = "https://github.com/gitkurt450/arbi-workforce/blob/main/ENGINEERING-LOG.md"

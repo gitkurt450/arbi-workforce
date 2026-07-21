@@ -875,6 +875,37 @@ one that carries the most visual weight.
 
 ---
 
+## 32 · Figures in prose that nobody updates
+
+**Symptom.** The application footer and the README both stated that the
+engineering log documented *ten real bugs*. It held thirty-one. The clone URL
+in the README also still pointed at the repository's former name, which would
+have sent every visitor to a 404.
+
+**Diagnosis.** Both are the same fault: a fact written into prose, in a place
+that is not touched when the fact changes. The log grows every session; the
+profile text was written once.
+
+**Fix.** Counts removed from anywhere that ships with the application — the
+profile summary and the About page now say the log records *every* fault found,
+which stays true. Counts kept in the README, where they sit next to the thing
+they count and are updated at release.
+
+**Guard.**  rejects a written-out
+or numeric count of bugs, faults or entries in the profile or About page.
+ checks the clone URL.
+
+**A fault inside the fix, for the third time.** The new check flagged its own
+explanatory comment, which necessarily mentions the counts it forbids. Comments
+are now stripped before anything is read as content — the same correction
+already made twice, in the portability scan and in the answer validator.
+
+Worth stating as a rule: **any check that reads source text must strip comments
+first.** Documentation of a rule will always contain examples of what the rule
+forbids.
+
+---
+
 ## Patterns
 
 Reading these back, four themes recur.

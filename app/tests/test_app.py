@@ -1107,3 +1107,53 @@ def test_page_description_is_not_repeated():
         assert kalimat not in sisa, (
             f"{p.name}: the header description is repeated further down"
         )
+
+
+def test_no_counts_that_go_stale_in_the_interface():
+    """
+    A figure that must be edited every time the work continues will spend most
+    of its life wrong. The engineering log grows; the application is deployed
+    less often.
+
+    Counts belong in the README, which is read next to the thing it counts.
+    They do not belong in the profile summary or the About page, which state
+    what the project is rather than how much of it there is.
+    """
+    import re
+
+    berkas = [APP / "config" / "profile.toml", APP / "pages" / "about.py"]
+    angka = re.compile(
+        r"\b(ten|eleven|twelve|twenty|thirty|forty|\d{1,3})\s+"
+        r"(real\s+)?(bugs?|faults?|entries)\b", re.I)
+
+    pelanggaran = []
+    for f in berkas:
+        teks = f.read_text(encoding="utf-8")
+        # Comments explaining this rule necessarily mention the counts it
+        # forbids. Third time a check has flagged its own documentation —
+        # strip comments before reading anything as content.
+        teks = re.sub(r"^\s*#[^\n]*", " ", teks, flags=re.M)
+        for m in angka.finditer(teks):
+            pelanggaran.append(f"{f.name}: '{m.group(0)}'")
+
+    assert not pelanggaran, (
+        "a count that will go stale appears in the interface: "
+        + "; ".join(pelanggaran)
+    )
+
+
+def test_repository_links_point_at_the_right_repository():
+    """
+    A wrong clone URL in the README sends every visitor to a 404, and nothing
+    in the application disagrees with it.
+    """
+    from app.components.profile import load_profile
+
+    p = load_profile()
+    for nama, url in {**p.links, **p.internal_links}.items():
+        if "github" in url:
+            assert "arbi-workforce" in url, f"{nama} points at the old name: {url}"
+            assert "gitkurt450/helios" not in url
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "gitkurt450/helios" not in readme

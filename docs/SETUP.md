@@ -18,8 +18,8 @@ cp profiles.example.yml profiles.yml
 export DBT_PROFILES_DIR=$(pwd)      # Windows: $env:DBT_PROFILES_DIR = $PWD
 
 python scripts/load_raw.py          # 24 CSVs → raw tables
-dbt build                           # 163 tests
-python -m pytest backend/tests/ -q  # 173 tests
+dbt build                           # 174 checks
+python -m pytest -q                 # 353 tests
 ```
 
 **Windows note.** Use `python -m pytest`, not `pytest`. The bare command often
@@ -66,7 +66,7 @@ Uncomment the `prod:` block in `profiles.yml`, then:
 
 ```bash
 pip install dbt-bigquery
-dbt build --target prod                          # 163 tests
+dbt build --target prod                          # 174 checks
 python scripts/verifikasi_semantic.py --target prod
 ```
 
@@ -223,9 +223,9 @@ uncorrected, Singapore payroll would have doubled.
 
 | | Local (DuckDB) | BigQuery |
 |---|---|---|
-| dbt models & tests | ✓ 163 | ✓ 163 |
-| Backend tests | ✓ 173 | ✓ 173 |
-| Semantic layer | ✓ 37 mart metrics | ✓ 45 metrics |
+| dbt models & checks | ✓ 174 | ✓ 174 |
+| Tests | ✓ 353 | ✓ 353 |
+| Semantic layer | ✓ 42 mart metrics | ✓ 47 metrics |
 | BigQuery ML | ✗ | ✓ |
 | Query proof (job IDs) | ✗ by design | ✓ |
 

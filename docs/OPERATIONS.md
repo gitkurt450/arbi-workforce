@@ -74,7 +74,7 @@ git log --oneline
 Then publish:
 
 ```powershell
-git remote add origin https://github.com/gitkurt450/helios.git
+git remote add origin https://github.com/gitkurt450/arbi-workforce.git
 git push -u origin main
 ```
 
@@ -315,7 +315,7 @@ deploy on top of it.
 python -m pytest -q
 ```
 
-Expect **276 passed**. If some are skipped, the local database is out of date;
+Expect **353 passed**. If some are skipped, the local database is out of date;
 rebuild it with `python scripts/load_raw.py && dbt build`.
 
 ## 3.4 · Publish the source
@@ -330,7 +330,7 @@ git push
 Read `git status` before committing, every time. It is the last point at which
 a stray `profiles.yml` can be caught.
 
-CI runs on push: 163 dbt tests and 276 Python tests, against DuckDB, needing no
+CI runs on push: 174 dbt checks and 353 Python tests, against DuckDB, needing no
 credentials.
 
 ## 3.5 · Deploy

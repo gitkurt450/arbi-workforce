@@ -79,15 +79,15 @@ claims is worse than none at all.
 ### It runs from a clone, without a cloud account
 
 ```bash
-git clone https://github.com/gitkurt450/helios.git && cd helios
+git clone https://github.com/gitkurt450/arbi-workforce.git && cd arbi-workforce
 pip install -r requirements.txt
 cp profiles.example.yml profiles.yml
 python scripts/load_raw.py && dbt build     # 174 checks
-python -m pytest -q                         # 278 tests
+python -m pytest -q                         # 353 tests
 streamlit run app/main.py
 ```
 
-**What works locally: 41 of 46 metrics**, all eight pages, every test, the
+**What works locally: 42 of 47 metrics**, all eight pages, every test, the
 knowledge graph, lineage, data quality, evidence packages and the hallucination
 check.
 
@@ -127,11 +127,11 @@ the rows behind it.
 24 CSV files
    ↓  scripts/load_raw_bigquery.py        forces all columns to STRING
 BigQuery raw tables
-   ↓  dbt — 56 models, 163 tests          portable across DuckDB / BigQuery
+   ↓  dbt — 58 models, 174 checks         portable across DuckDB / BigQuery
 25 mart tables
    ↓  BigQuery ML — 3 trained + 2 rules
 6 prediction stores
-   ↓  semantic.py — 45 governed metrics   the only place metric SQL is written
+   ↓  semantic.py — 47 governed metrics   the only place metric SQL is written
    ↓  repositories/ + services/           composition, caching, validation
    ↓  knowledge/graph.py                  4,114 nodes · 38,384 edges
    ↓  knowledge/rag.py                    10 policy documents, BM25 retrieval
@@ -235,8 +235,8 @@ The platform surfaced things that were not visible before it existed:
 # Local — no cloud account required
 pip install -r requirements.txt
 python scripts/load_raw.py
-dbt build                                    # 163 tests
-python -m pytest -q                          # 232 tests
+dbt build                                    # 174 checks
+python -m pytest -q                          # 353 tests
 
 # The application
 streamlit run app/main.py
@@ -280,7 +280,7 @@ claims none:
 
 ## The engineering log
 
-[`ENGINEERING-LOG.md`](ENGINEERING-LOG.md) documents ten real bugs found while
+[`ENGINEERING-LOG.md`](ENGINEERING-LOG.md) documents thirty-one real faults found while
 building this — an inverted exchange rate that would have doubled payroll, a
 model that scored a perfect 1.0 through target leakage, line endings that broke
 146 models, and a portability guard that turned out to have a blind spot of its
@@ -309,11 +309,11 @@ Each entry records the guard that now prevents it from recurring.
 
 Built ARBI end to end — warehouse modelling, machine learning, semantic
 governance, and an evidence-first AI layer where every answer can be traced
-back to source. The engineering log documents ten real bugs found along the
-way, and the guards that now prevent them.
+back to source. The engineering log records every real fault found along the
+way, and the guard added for each.
 
 [LinkedIn](https://www.linkedin.com/in/ahmad-kurtubi) ·
-[GitHub](https://github.com/gitkurt450/helios) ·
+[GitHub](https://github.com/gitkurt450/arbi-workforce) ·
 [arbi-workforce.com](https://arbi-workforce.com)
 
 *ARBI* comes from **A**hmad **K**u**rt**u**bi**, and also reads as

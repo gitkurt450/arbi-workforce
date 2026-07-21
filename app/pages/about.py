@@ -156,8 +156,10 @@ CSV files
             **platform_stats(),
         })
 
+    # No count here either. The application is deployed less often than the log
+    # grows, so a number on this page would spend most of its life wrong.
     st.caption(
-        "The repository includes an engineering log documenting ten real bugs "
+        "The repository includes an engineering log recording every real fault "
         "found while building this — an inverted exchange rate that would have "
         "doubled payroll, a model that scored perfectly through target leakage, "
         "line endings that broke 146 models — and the guard added for each."
