@@ -1,0 +1,86 @@
+# Visual theme.
+#
+# The reference points are European editorial design rather than dashboard
+# software: warm off-white paper, ink-coloured text, and a single restrained
+# accent. Streamlit's default palette — bright blue on pure white — reads as
+# generic tooling, which works against a project meant to look considered.
+#
+# Three decisions carry most of the effect:
+#
+#   1. Warm neutrals instead of pure white and pure grey. #FCFBF9 has a trace
+#      of yellow in it; on screen it reads as paper rather than as a blank.
+#   2. A desaturated navy accent. Saturated blue draws the eye to controls;
+#      here the numbers should hold attention, not the buttons around them.
+#   3. Serif headings against a sans body. Standard in print for a reason —
+#      the contrast marks structure without needing weight or colour.
+
+[theme]
+base = "light"
+
+# Deep slate navy. Dark enough to sit quietly beside body text.
+primaryColor = "#1F3A5F"
+
+backgroundColor = "#FCFBF9"
+secondaryBackgroundColor = "#F1EEE9"
+
+# Near-black, warmed slightly. Pure #000 on warm paper looks harsh.
+textColor = "#22252A"
+linkColor = "#1F3A5F"
+
+borderColor = "#DFDAD2"
+dataframeBorderColor = "#DFDAD2"
+dataframeHeaderBackgroundColor = "#F1EEE9"
+
+font = "sans-serif"
+codeFont = "monospace"
+
+# Palatino for headings — a system font, so nothing is downloaded and no
+# external request is made when a page opens.
+#
+# Chosen over the generic "serif" keyword, which resolves to whatever the
+# framework happens to pick and reads as a default rather than a decision.
+# Palatino was drawn by Hermann Zapf and named after a Renaissance
+# calligrapher: warmer than Georgia, and considerably less common on the web.
+#
+# The stack covers the three platform names for what is essentially one design,
+# and falls back to generic serif where none is present.
+headingFont = "Palatino Linotype, Palatino, Palladio, URW Palladio L, serif"
+
+baseRadius = "small"
+buttonRadius = "small"
+
+codeBackgroundColor = "#F5F2ED"
+codeTextColor = "#1F3A5F"
+
+# Chart colours in the same register: muted, distinguishable in greyscale, and
+# ordered so the first two carry the most common comparison.
+chartCategoricalColors = [
+    "#2C4A6E",  # slate navy
+    "#8C6A4A",  # umber
+    "#5B7B6F",  # sage
+    "#A8574B",  # terracotta
+    "#6C6A78",  # mauve grey
+    "#3E6B77",  # teal slate
+    "#9A8654",  # ochre
+    "#7A5C6E",  # plum grey
+]
+
+# Sequential: light paper through to the accent, for intensity scales.
+chartSequentialColors = [
+    "#F1EEE9", "#DCE3EA", "#BCCBD9", "#9BB2C7",
+    "#7A99B5", "#5C7FA0", "#42658A", "#2C4A6E", "#1F3A5F",
+]
+
+# Diverging: terracotta through neutral to slate — readable either side of a
+# reference line without relying on red/green, which excludes some readers.
+chartDivergingColors = [
+    "#A8574B", "#C08578", "#D8B3A9", "#EFE1DC",
+    "#F1EEE9",
+    "#DCE3EA", "#A9BDD0", "#6C8FAF", "#2C4A6E",
+]
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

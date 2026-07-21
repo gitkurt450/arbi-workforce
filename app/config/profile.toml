@@ -1,0 +1,73 @@
+# Branding and author profile for the application layer.
+#
+# NAMING — three distinct things, deliberately kept separate:
+#
+#   ARBI Workforce Intelligence   the platform (what was built)
+#   Helios Logistics              the fictional company in the demo data
+#   Ahmad Kurtubi                 the author
+#
+# Vendors demo their product against a fictional customer for the same reason:
+# product and subject need different names, or readers cannot tell which is
+# which. Internal identifiers (helios_platform, HeliosGraph, the BigQuery
+# dataset) all refer to the demo environment, so they stay as they are.
+
+[brand]
+name       = "ARBI Workforce Intelligence"
+short      = "ARBI"
+domain     = "arbi-workforce.com"
+tagline    = "Every number traceable. Every answer checked."
+
+# One sentence, shown under the title on Start Here.
+lead = """
+A workforce analytics platform where every number can be traced back to the \
+file it came from — and every AI answer is checked for invented figures \
+before it is shown.
+"""
+
+# The demo environment. Kept separate so a reader never mistakes the fictional
+# company for the product.
+demo_company     = "Helios Logistics"
+demo_description = """
+This demo runs against Helios Logistics, a fictional 3,360-person company. \
+Synthetic data, real pipeline.
+"""
+
+# Shown in About, not on the front page — a detail people enjoy finding rather
+# than one that has to be explained upfront.
+name_origin = """
+ARBI comes from Ahmad Kurtubi, and also reads as Advanced Resource Business \
+Intelligence. The name works either way, which felt right for a platform \
+about people and data.
+"""
+
+# ---------------------------------------------------------------------------
+# Author profile shown in the application footer.
+#
+# Everything below is optional. If this file is absent, or if `enabled` is
+# false, no profile is rendered anywhere — so the repository stays usable by
+# anyone who forks it without carrying someone else's identity.
+
+[profile]
+enabled  = true
+name     = "Ahmad Kurtubi"
+headline = "Workforce Analytics Engineering | HR Data & Compensation | AI"
+
+# Paths are relative to the repository root. If the file is missing, the
+# component falls back to initials in a circle rather than a broken image.
+photo       = "app/assets/profile.jpg"
+photo_small = "app/assets/profile_small.jpg"
+
+summary = """
+Built ARBI end to end — warehouse modelling, machine learning, semantic \
+governance, and an evidence-first AI layer where every answer can be traced \
+back to source. The engineering log documents ten real bugs found along the \
+way, and the guards that now prevent them.
+"""
+
+[links]
+linkedin = "https://www.linkedin.com/in/ahmad-kurtubi"
+github   = "https://github.com/gitkurt450/helios"
+
+# Internal links — rendered as buttons that navigate within the app.
+[internal_links]
+"Engineering log" = "https://github.com/gitkurt450/helios/blob/main/ENGINEERING-LOG.md"
