@@ -1,0 +1,7 @@
+periode,currency,kurs_ke_eur,sumber,diambil_pada
+2024-11,EUR,1.0000,mata uang acuan,2024-12-01
+2024-11,SGD,0.6950,manual - periode sebelumnya,2024-12-01
+2024-11,USD,0.9280,manual - periode sebelumnya,2024-12-01
+2024-12,EUR,1.0000,mata uang acuan,2025-01-01
+2024-12,SGD,0.6900,manual - perbarui dengan skrip,2025-01-01
+2024-12,USD,0.9200,manual - perbarui dengan skrip,2025-01-01

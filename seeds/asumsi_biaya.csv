@@ -1,0 +1,5 @@
+parameter,nilai,satuan,dasar_asumsi,keyakinan
+replacement_cost_pct,0.75,share_of_annual_salary,Industry range is 50-200% of annual salary; 75% chosen for a mixed role profile. NOT present in the source data.,medium
+cost_per_hire,8500,EUR,Advertising + agency + recruiter time. NOT present in the source data.,low
+training_cost_per_hour,45,EUR,Delivery cost per participant per hour. NOT present in the source data.,low
+lost_productivity_months,3,months,Time until a replacement reaches full productivity. NOT present in the source data.,medium
