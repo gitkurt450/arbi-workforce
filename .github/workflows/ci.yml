@@ -1,0 +1,70 @@
+name: CI
+
+# Runs the full pipeline on every push — against DuckDB, so no cloud
+# credentials are needed and anyone can reproduce the result locally.
+#
+# The point is not the green badge. It is that the logs are public: a reviewer
+# can read exactly which tests ran and what they asserted.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Load raw CSVs into DuckDB
+        run: python scripts/load_raw.py
+
+      - name: Build warehouse and run dbt tests
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}
+        run: |
+          cp profiles.example.yml profiles.yml
+          dbt build
+
+      # Only mart metrics can be verified in CI: ML metrics read prediction
+      # stores that are produced by BigQuery ML and exist only in the cloud
+      # dataset. Checking them here would fail for the wrong reason.
+      - name: Verify semantic layer contract (mart metrics)
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}
+        run: python scripts/verifikasi_semantic.py --sumber mart
+
+      - name: Run all tests (platform + application)
+        run: python -m pytest -v --tb=short
+
+      - name: Check SQL portability across engines
+        run: python -m pytest backend/tests/test_portabilitas.py -v
+
+      - name: Generate dbt documentation
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}
+        run: dbt docs generate
+
+      - name: Upload dbt docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-docs
+          path: |
+            target/manifest.json
+            target/catalog.json
+            target/index.html
+          retention-days: 30

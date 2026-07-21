@@ -1,0 +1,34 @@
+# Keep the image small and free of anything local or secret.
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.github/
+target/
+logs/
+*.duckdb
+*.duckdb.wal
+
+# Credentials must never reach an image.
+profiles.yml
+*.json
+!package.json
+.env
+.env.*
+
+# Documentation is for the repository, not the container.
+docs/
+*.md
+!README.md
+
+# ---- Explicitly kept ----
+#
+# The policy documents are Markdown and live under data/. Docker's `*` does not
+# cross a directory separator, so `*.md` should not reach them — but the
+# retrieval index silently returns nothing if they are missing, and a silent
+# failure is not worth risking on a pattern-matching subtlety.
+!data/policies/
+!data/policies/*.md
